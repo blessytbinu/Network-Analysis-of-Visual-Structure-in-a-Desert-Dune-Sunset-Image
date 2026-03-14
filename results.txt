@@ -1,0 +1,83 @@
+=== IMAGE-AS-GRAPH PROJECT RESULTS ===
+
+Image file: desert_dunes.jpg
+Image size used: 562 x 1000
+
+PHASE I: Region Adjacency Graph (RAG)
+Superpixels (approx regions): 250
+RAG nodes: 247
+RAG edges: 702
+Number of bridges: 0
+Top-5 nodes by degree centrality (node: value):
+  197: 0.0366
+  78: 0.0325
+  85: 0.0325
+  105: 0.0325
+  90: 0.0325
+Degree-entropy (optional): 5.4889
+
+A) Structural Vulnerability Index (SVI)
+SVI = B / E, where B = #bridges and E = #edges in the RAG.
+B = 0, E = 702, SVI = 0.000000
+
+PHASE II: Color Similarity Network
+Dominant colors (KMeans): 11
+Color graph nodes: 11
+Color graph edges (complete): 55
+Color graph edges (kNN sparse, k=3): 21
+MST edges (should be K-1): 10
+MST total weight: 203.5097
+Modularity (greedy communities on kNN graph): 0.2761
+Number of communities found (kNN graph): 2
+Degree-entropy (optional): 2.3979
+
+PHASE III: Visual Flow / Path Analysis (on RAG)
+Average path length: 7.5832
+Effective visual center (max closeness node): 110
+Max closeness value: 0.173729
+
+B) Small-World Comparison
+Approx random-graph path length: L_rand ≈ log(N) / log(<k>)
+N = 247, <k> = 5.6842
+L = 7.5832, L_rand = 3.1705
+L / L_rand = 2.3918  (>1 indicates structured spatial layering rather than random-like efficiency)
+
+C) Creative Extension — Brightness Perturbation (+20%)
+Recomputed key metrics after increasing brightness by 20%.
+
+Version | Bridges | SVI | Modularity | Communities | Avg Path Length | L/L_rand
+--------|---------|-----|------------|-------------|-----------------|---------
+Original | 0 | 0.000000 | 0.2761 | 2 | 7.5832 | 2.3918
+Brightened(+20%) | 0 | 0.000000 | 0.2771 | 3 | 6.8775 | 2.1868
+Cropped(remove top 30%) | 0 | 0.000000 | 0.2940 | 3 | 7.3886 | 2.3668
+
+============================================================
+CREATIVE EXTENSION - DETAILED METRICS
+============================================================
+
+Structural Robustness Ratio (SRR = L_perturbed / L_original):
+  Brightness (+20%): 0.9069 (>0.9 indicates high structural stability)
+  Cropping (top 30%): 0.9743
+
+Structural Stability Index (SSI = L_original / L_perturbed):
+  Brightness (+20%): 1.1026 (Near 1.0 = high resistance to distortion)
+  Cropping (top 30%): 1.0263
+
+Chromatic Flow Index (CFI = 1 / total_MST_weight):
+  Original CFI: 0.004914
+  Brightened CFI: 0.004412
+  CFI Ratio (brightened/original): 0.8979
+  Cropped CFI: 0.004928
+  CFI Ratio (cropped/original): 1.0029
+
+Interpretation:
+  - SRR close to 1.0: Average path length remains stable, indicating preserved spatial topology despite perturbation
+  - SSI ≈ 1.0: Composition resists structural distortion
+  - Higher CFI: Smoother chromatic transitions (tonal harmony)
+
+FIGURES SAVED:
+  figures\superpixels_original.png
+  figures\superpixels_cropped.png
+  figures\mst_color_backbone.png
+  figures\bridges_overlay.png
+  figures\effective_center.png
